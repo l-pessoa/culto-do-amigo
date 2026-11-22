@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AEC//Culto do Amigo//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cultos da AEC
+BEGIN:VEVENT
+UID:culto-0-0@culto-do-amigo.vercel.app
+DTSTAMP:20261122T154100Z
+DTSTART:20261122T203000Z
+DTEND:20261122T230000Z
+RRULE:FREQ=WEEKLY
+SUMMARY:Culto da família — AEC
+LOCATION:AEC — Av. Águia de Haia\, 1658 – Artur Alvim\, São Paulo –
+  SP\, 03694-000
+GEO:-23.5313671;-46.4735166
+DESCRIPTION:A casa do Senhor está de portas abertas para você. Traga a su
+ a família e os seus amigos.
+END:VEVENT
+BEGIN:VEVENT
+UID:culto-1-2@culto-do-amigo.vercel.app
+DTSTAMP:20261122T154100Z
+DTSTART:20261124T223000Z
+DTEND:20261125T000000Z
+RRULE:FREQ=WEEKLY
+SUMMARY:Culto de ensino — AEC
+LOCATION:AEC — Av. Águia de Haia\, 1658 – Artur Alvim\, São Paulo –
+  SP\, 03694-000
+GEO:-23.5313671;-46.4735166
+DESCRIPTION:A casa do Senhor está de portas abertas para você. Traga a su
+ a família e os seus amigos.
+END:VEVENT
+BEGIN:VEVENT
+UID:culto-2-4@culto-do-amigo.vercel.app
+DTSTAMP:20261122T154100Z
+DTSTART:20261126T223000Z
+DTEND:20261127T000000Z
+RRULE:FREQ=WEEKLY
+SUMMARY:Culto público — AEC
+LOCATION:AEC — Av. Águia de Haia\, 1658 – Artur Alvim\, São Paulo –
+  SP\, 03694-000
+GEO:-23.5313671;-46.4735166
+DESCRIPTION:A casa do Senhor está de portas abertas para você. Traga a su
+ a família e os seus amigos.
+END:VEVENT
+END:VCALENDAR

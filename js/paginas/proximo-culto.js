@@ -1,5 +1,5 @@
 // Cartão "Próximo culto" (Home e Volte sempre): calcula sozinho o próximo culto a partir de
-// conteudo.convite.horarios e oferece um arquivo .ics para adicionar os cultos à agenda.
+// conteudo.convite.horarios e oferece botões para adicionar os cultos ao Google Agenda ou a um app de agenda.
 // Tudo em horário de Brasília (UTC-3, sem horário de verão), qualquer que seja o fuso do aparelho.
 import { conteudo } from "../../data/conteudo.js";
 
@@ -60,83 +60,35 @@ function pintar(cartao) {
   const agora = o.inicio <= agoraBrt;
   cartao.classList.toggle("is-agora", agora);
   cartao.querySelector("[data-pc-quando]").textContent = quandoTexto(o, agoraBrt);
+  const google = cartao.querySelector("[data-pc-google]");
+  if (google) google.href = linkGoogle(o);
   cartao.querySelector("[data-pc-detalhe]").textContent =
     `${o.culto.dia}, ${rotuloHora(o.culto.inicio)} às ${rotuloHora(o.culto.fim)} · ${o.culto.nome}`;
   cartao.hidden = false;
 }
 
-// ---------- agenda (.ics) ----------
+// ---------- Google Agenda ----------
+// O link abre o Google Agenda já preenchido (app ou site) com o próximo culto, repetindo toda semana.
+// "Apple e outros" aponta para o arquivo assets/agenda/cultos-aec.ics (gerado por tools/gerar-agenda.mjs):
+// um link normal para o .ics faz o iPhone abrir direto a tela "Adicionar ao Calendário".
 const pad = (n) => String(n).padStart(2, "0");
-const utcIcs = (ms) => {
-  const d = new Date(ms);
-  return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
-};
-const escIcs = (t) => String(t).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
-// linhas do .ics não passam de 75 bytes: o excesso continua na linha seguinte, iniciada por espaço
-const dobrar = (linha) => {
-  const enc = new TextEncoder();
-  const partes = [];
-  let atual = "";
-  for (const ch of linha) {
-    if (enc.encode(atual + ch).length > (partes.length ? 74 : 75)) {
-      partes.push(atual);
-      atual = "";
-    }
-    atual += ch;
-  }
-  partes.push(atual);
-  return partes.join("\r\n ");
-};
-
-function montarIcs() {
-  const agoraBrt = Date.now() - BRT_MS;
-  const base = new Date(agoraBrt);
-  const linhas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AEC//Culto do Amigo//PT-BR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Cultos da AEC"];
-  cultos.forEach((culto, idx) => {
-    let o = null;
-    for (let i = 0; i <= 7 && !o; i++) {
-      const c = ocorrencia(culto, base, i);
-      if (c && c.fim > agoraBrt) o = c;
-    }
-    if (!o) return;
-    linhas.push(
-      "BEGIN:VEVENT",
-      `UID:culto-${idx}-${culto.dow}@culto-do-amigo.vercel.app`,
-      `DTSTAMP:${utcIcs(Date.now())}`,
-      `DTSTART:${utcIcs(o.inicio + BRT_MS)}`,
-      `DTEND:${utcIcs(o.fim + BRT_MS)}`,
-      "RRULE:FREQ=WEEKLY",
-      `SUMMARY:${escIcs(`${culto.nome} — AEC`)}`,
-      `LOCATION:${escIcs(`${conteudo.igreja.nome} — ${conteudo.igreja.endereco}`)}`,
-      `GEO:${conteudo.igreja.latitude};${conteudo.igreja.longitude}`,
-      `DESCRIPTION:${escIcs("A casa do Senhor está de portas abertas para você. Traga a sua família e os seus amigos.")}`,
-      "END:VEVENT"
-    );
+const localIcs = (ms) => { const d = new Date(ms); return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00`; };
+function linkGoogle(o) {
+  const p = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `${o.culto.nome} — AEC`,
+    dates: `${localIcs(o.inicio)}/${localIcs(o.fim)}`,
+    ctz: "America/Sao_Paulo",
+    details: "A casa do Senhor está de portas abertas para você. Traga a sua família e os seus amigos.",
+    location: `${conteudo.igreja.nome} — ${conteudo.igreja.endereco}`,
+    recur: "RRULE:FREQ=WEEKLY",
   });
-  linhas.push("END:VCALENDAR");
-  return linhas.map(dobrar).join("\r\n") + "\r\n";
-}
-
-function baixarAgenda(aviso) {
-  const blob = new Blob([montarIcs()], { type: "text/calendar;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "cultos-aec.ics";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
-  if (aviso) aviso.textContent = "Pronto! Abra o arquivo para adicionar os cultos à sua agenda.";
+  return `https://calendar.google.com/calendar/render?${p}`;
 }
 
 document.querySelectorAll("[data-proximo-culto]").forEach((cartao) => {
   if (!cultos.length) return;
   pintar(cartao);
   setInterval(() => pintar(cartao), 60000);
-  const botao = cartao.querySelector("[data-pc-agenda]");
-  const aviso = cartao.querySelector("[data-pc-aviso]");
-  botao?.addEventListener("click", () => baixarAgenda(aviso));
 });
 
-export { proximo, montarIcs };

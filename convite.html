@@ -74,8 +74,11 @@
         <p class="proximo-culto__rotulo">Próximo culto</p>
         <p class="proximo-culto__quando" data-pc-quando></p>
         <p class="proximo-culto__detalhe" data-pc-detalhe></p>
-        <button type="button" class="btn btn-outline proximo-culto__agenda" data-pc-agenda>Adicionar à agenda</button>
-        <p class="proximo-culto__aviso" data-pc-aviso aria-live="polite"></p>
+        <div class="proximo-culto__acoes">
+          <a class="btn btn-outline" data-pc-google href="#" target="_blank" rel="noopener">Google Agenda</a>
+          <a class="btn btn-outline" data-pc-apple href="assets/agenda/cultos-aec.ics">Apple e outros</a>
+        </div>
+        <p class="proximo-culto__aviso">Google: este culto, toda semana · Apple e outros: os 3 cultos</p>
       </div>
       <ul class="horarios" id="convite-horarios"></ul>
       <p class="horarios-aviso" id="convite-horarios-aviso" hidden></p>

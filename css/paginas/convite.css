@@ -194,3 +194,9 @@
 .mapa__pin:hover, .mapa__pin:active { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 24px rgba(0,0,0,.5); }
 .mapa__pin:focus-visible { outline: 2px solid var(--color-cream); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .mapa__pin { transition: none; } .mapa__pin:hover, .mapa__pin:active { transform: none; } }
+
+/* alvos de toque no celular */
+@media (pointer: coarse), (max-width: 699.98px) {
+  .carrossel__btn { width: 44px; height: 44px; }
+  .carrossel__dot { width: 36px; height: 36px; }
+}

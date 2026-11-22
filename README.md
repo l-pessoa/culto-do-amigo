@@ -55,6 +55,9 @@ Em `data/conteudo.js`, seções `lema` e `pregacao`.
 ### Mudar horários dos cultos
 Em `data/conteudo.js`, `convite.horarios`. O cartão "Próximo culto" e o arquivo de agenda usam esses mesmos dados (`dow` = dia da semana, 0 = domingo; `inicio` e `fim` em horário de Brasília).
 
+### Atualizar a agenda dos cultos
+Depois de mudar os horários, rode `node tools/gerar-agenda.mjs`: ele refaz `assets/agenda/cultos-aec.ics`, o arquivo que o botão "Apple e outros" oferece. O botão do Google Agenda é montado na hora a partir do mesmo `data/conteudo.js`.
+
 ### Acrescentar fotos nos carrosséis
 1. Converta para WebP, até ~150 KB e ~1280 px de largura (qualquer proporção serve: a foto aparece inteira).
 2. Coloque em `assets/img/convite/grupos/` ou `assets/img/convite/igreja/`.

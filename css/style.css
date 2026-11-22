@@ -258,15 +258,19 @@ main.container { position: relative; overflow: hidden; }
    scroll-snap-align change on .hero/.section — display is left alone
    so nothing inside (the Louvores carousel included) gets reflowed. */
 body[data-page="index"] {
-  height: 100dvh;
+  height: 100vh; /* celulares sem dvh (iOS < 15.4, Chrome < 108) ficavam presos na 1ª tela */
   overflow: hidden;
 }
 body[data-page="index"] main {
-  height: calc(100dvh - var(--header-height));
+  height: calc(100vh - var(--header-height));
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
+}
+@supports (height: 100dvh) {
+  body[data-page="index"] { height: 100dvh; }
+  body[data-page="index"] main { height: calc(100dvh - var(--header-height)); }
 }
 body[data-page="index"] .hero,
 body[data-page="index"] main > .section {
@@ -313,6 +317,8 @@ body[data-page="index"] .site-footer {
   z-index: 0;
 }
 .hero-title { position: relative; z-index: 1; }
+/* o <h1> guarda só "CULTO DO AMIGO"; a frase e os botões ficam fora dele */
+.hero-heading { display: flex; flex-direction: column; align-items: center; font: inherit; }
 .hero-title {
   display: flex;
   flex-direction: column;
@@ -641,17 +647,18 @@ body[data-page="index"] .site-footer {
   color: var(--color-cream);
   font-weight: 600;
   font-size: var(--fs-h4);
-  white-space: nowrap;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 .playlist-row__meta {
   margin-top: 2px;
   color: var(--text-on-dark-muted);
   font-size: var(--fs-small);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 .playlist-row__play {
   flex-shrink: 0;
@@ -1162,19 +1169,31 @@ body[data-page="index"] .site-footer {
   align-items: center;
   gap: var(--space-4);
 }
-.player-scrubber {
+#player-progress {
   width: 100%;
   max-width: 340px;
-  height: 4px;
-  background: rgba(230,230,217,0.18);
-  border-radius: 2px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform .15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
-.player-scrubber:hover { transform: scaleY(1.6); }
+/* a barra é fina (4 px), mas a área de toque tem 28 px: com o dedo, 4 px era impossível de acertar */
+.player-scrubber {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 28px;
+  background: linear-gradient(rgba(230,230,217,0.18), rgba(230,230,217,0.18)) center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+#player-progress .player-scrubber { max-width: none; }
+.player-scrubber:hover .player-scrubber__fill { height: 6px; margin-top: -3px; }
 .player-scrubber__fill {
-  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
   width: 0%;
   background: var(--color-gold);
   transition: width .1s linear;
@@ -1184,7 +1203,7 @@ body[data-page="index"] .site-footer {
   justify-content: space-between;
   width: 100%;
   max-width: 340px;
-  margin-top: calc(-1 * var(--space-3));
+  margin-top: 0;
   font-size: 0.75rem;
   color: var(--text-on-dark-muted);
   font-variant-numeric: tabular-nums;
@@ -1412,4 +1431,19 @@ body[data-page="index"] .site-footer {
 .endereco-text {
   color: var(--text-muted);
   font-size: var(--fs-small);
+}
+
+/* ---------- alvos de toque (celular): mínimo de 44 px, como recomendam Apple e Google ---------- */
+@media (pointer: coarse), (max-width: 699.98px) {
+  .link-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-2); }
+  .player-back a { display: inline-flex; align-items: center; min-height: 44px; padding-right: var(--space-4); }
+  .hero-scroll-cue { min-height: 44px; align-items: center; }
+  .category-list li a { min-height: 44px; display: inline-flex; align-items: center; }
+  .btn { min-height: 44px; }
+  .install-btn { min-height: 44px; min-width: 44px; }
+}
+
+/* o rodapé vem depois do <main> e ficava escondido atrás do menu inferior fixo */
+@media (max-width: 699.98px) {
+  .site-footer { padding-bottom: calc(var(--space-6) + 64px + env(safe-area-inset-bottom, 0px)); }
 }
