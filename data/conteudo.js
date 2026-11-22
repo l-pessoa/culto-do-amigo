@@ -244,7 +244,7 @@ export const conteudo = {
         "Logo eu, um pobre pecador", "Logo eu, tão fraco e tão devedor", "Logo eu, de graça recebi o amor de Deus", "(O amor de Deus)", "",
         "Logo eu, finito e carnal", "Logo eu, diante de um Deus imortal", "Logo eu, de graça recebi o amor de Deus", "",
         "O amor de Deus é rico em benefícios", "O amor de Deus não mede sacrifícios", "Dos braços desse amor, recebo o perdão", "Comprado por Jesus", "",
-        "O amor de Deus é puro e consciente", "Como as manhãs, é firme e constante", "Que se entregou na cruz e a morte derrotou", "O amor de Jesus", "",
+        "O amor de Deus é puro e consciente", "Como as manhãs, é firme e constante", "Que se entregou na cruz e a morte derrotou", "O amor de Jesus", "Tão grande amor do meu Jesus", "",
         "Logo eu, um pobre pecador", "Logo eu, tão fraco e tão devedor", "Logo eu, de graça recebi o amor de Deus (o amor de Deus)", "",
         "Logo eu, finito e carnal", "Logo eu, diante de um Deus imortal", "Logo eu, de graça recebi o amor de Deus (o amor de Deus)", "O amor de Deus (amor de Deus)",
       ],
@@ -253,8 +253,8 @@ export const conteudo = {
         14.69, 20.43, 26.17, 30.32, 37.56, 43.34, 49.11, 53.96, 59.89, 65.14,
         70.88, 82.37, 88.04, 94.3, 99.23, 112.03, 117.72, 122.01, 129.19, 134.95,
         140.62, 144.96, 155.23, 156.48, 162.4, 170.64, 173.36, 177.31, 185.75, 197.04,
-        201.99, 207.57, 214.09, 219.04, 224.8, 230.7, 236.67, 248.46, 254.2, 259.64,
-        271.15, 276.66, 282.5, 293.56,
+        201.99, 207.57, 214.09, 219.04, 224.8, 230.7, 236.67, 242, 248.46, 254.2,
+        259.64, 271.15, 276.66, 282.5, 293.56,
       ],
     },
     {
@@ -288,16 +288,20 @@ export const conteudo = {
         "Redentor", "Teu amor me libertou", "De mim e agora vivo, Enfim!", "",
         "Ooh ooh ooh", "Ooh ooh ooh",
       ],
-      // início de cada linha (marcas originais deslocadas em 1: o toque inicial marcava a 2ª linha)
+      // marcas originais da sincronização à mão: batem com a transcrição do YouTube (conferido em 22/11/2026);
+      // o deslocamento de 1 linha que foi aplicado a todos os hinos estava errado só para este
       tempos: [
-        13.7, 19.42, 25.14, 27.72, 32.08, 33.82, 39.25, 40.95, 45.7, 50.08,
-        55.15, 59.85, 63.7, 67.64, 73.56, 79.11, 102.28, 106.35, 111.04, 112.98,
-        117.8, 120.53, 125.11, 128.88, 134.07, 138.78, 142.55, 149.39, 153.25, 157.74,
-        163.92, 170.28, 172.11, 177.42, 181.39, 185.19, 206.44, 209.6, 213.04, 216.81,
-        217.7, 220.16, 223.87, 227.51, 229, 231.17, 234.65, 235.78, 238.36, 241.87,
-        243.4, 245.58, 249.08, 250.26, 252.72, 255.99, 258.68, 259.98, 263.77, 267.51,
-        271.47, 277.77, 281.77, 288.47, 291.42, 295.42, 299.38, 305.68, 309.68, 316.38,
-        319.33, 324.88,
+        19.42, 25.14, 27.72, 32.08, 33.82, 39.25, 40.95, 45.7, 50.08, 55.15,
+        59.85, 63.7, 67.64, 73.56, 79.11, 102.28, 106.35, 111.04, 112.98, 117.8,
+        120.53, 125.11, 128.88, 134.07, 138.78, 142.55, 149.39, 153.25, 157.74, 163.92,
+        170.28, 172.11, 177.42, 181.39, 185.19, 206.44, 209.6, 213.04, 216.81, 217.7,
+        220.16, 223.87, 227.51, 229, 231.17, 234.65, 235.78, 238.36, 241.87, 243.4,
+        245.58, 249.08, 250.26, 252.72, 255.99, 258.68, 259.98, 263.77,
+        267.51, 271.47, 277.77, // Redentor / Teu amor me libertou / De mim e agora vivo (repetição 1, marcada)
+        281.77, 288.47, 291.42, // repetição 2, marcada
+        295.42, 299.38, 305.68, // repetição 3, estimada repetindo o intervalo da repetição 1
+        309.68, 316.38, 319.33, // repetição 4 + "Enfim!", estimada repetindo o intervalo da repetição 2
+        324.88, 330.43, // Ooh ooh ooh x2, estimado
       ],
     },
     {
