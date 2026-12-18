@@ -4,6 +4,33 @@ Site da AEC para o Culto do Amigo: louvores com letra sincronizada, lema, prega�
 
 É um site estático: HTML, CSS e JavaScript puro, sem build. Publicado na Vercel a partir do branch `main`.
 
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![PWA](https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000?logo=vercel&logoColor=white)
+
+🔗 **Acesse:** https://culto-do-amigo.vercel.app
+
+## Em resumo
+
+Site feito para um cliente real (a igreja AEC), usado pelo público no celular durante e depois do culto.
+
+> 🤖 Desenvolvido por mim com o apoio do Claude (IA) como assistente de programação.
+
+- **PWA instalável e offline:** service worker com cache versionado (shell + runtime), abre sem internet.
+- **Player com letra sincronizada:** a letra acompanha o áudio linha a linha; criei uma ferramenta interna
+  (`sincronizar.html`) para marcar os tempos de cada hino apertando a barra de espaço.
+- **Conteúdo separado do código:** todos os textos, hinos, horários e fotos ficam em um único arquivo de dados,
+  então quem não programa consegue atualizar o site.
+- **Integração com agenda:** botão do Google Agenda gerado na hora e um script Node que gera o arquivo `.ics`
+  para Apple/Outlook a partir dos mesmos dados.
+- **Pensado para WhatsApp:** imagem de pré-visualização (Open Graph), QR code e botões de mapa.
+- **JavaScript modular sem framework:** módulos de núcleo (menu, animações, instalação) separados dos scripts de cada página.
+- **Acessibilidade:** textos alternativos em todas as fotos e layout responsivo.
+
+---
+
 ## Estrutura
 
 ```
